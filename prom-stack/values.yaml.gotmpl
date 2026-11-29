@@ -52,6 +52,14 @@ kubelet:
     enabled: true
     kubelet: true
     interval: "59s"
+    # k3s serves apiserver/etcd/kine/scheduler/... metrics from the kubelet
+    # endpoint of the server node (~50k samples), which exceeds sampleLimit and
+    # marks the whole target down. None are used (kubeApiServer etc. are
+    # disabled), so drop them at scrape time.
+    metricRelabelings:
+      - sourceLabels: ["__name__"]
+        regex: "(apiserver|apiextensions|etcd|kine|workqueue|scheduler|kubeproxy|kubernetes_feature|lasso_controller|rest_client)_.*"
+        action: drop
 
 kubeProxy:
   enabled: false
