@@ -1,0 +1,37 @@
+[DEFAULT]
+# never ban the cluster itself / the nodes (kubelet probes, PROXY hops)
+ignoreip = 127.0.0.0/8 ::1 10.0.0.0/8 45.78.5.91 65.49.209.28
+
+[mail-auth]
+enabled  = true
+filter   = mail-auth
+logpath  = /var/log/mail/mail.log
+backend  = polling
+banaction = iptables-raw-mail
+port     = 25,465,587,110,995,143,993
+maxretry = 5
+findtime = 10m
+bantime  = 1h
+bantime.increment = true
+bantime.factor = 4
+bantime.maxtime = 4w
+
+# Bots guessing usernames that are not real mailboxes: one failure is enough
+# (attackers are distributed, ~1 attempt per IP, so the jail above rarely trips).
+[mail-auth-unknown]
+enabled  = true
+filter   = mail-auth-unknown
+logpath  = /var/log/mail/mail.log
+backend  = polling
+banaction = iptables-raw-mail
+port     = 25,465,587,110,995,143,993
+maxretry = 1
+findtime = 1h
+bantime  = 24h
+bantime.increment = true
+bantime.factor = 2
+bantime.maxtime = 4w
+
+# sshd listens on 2222; the stock jail only protected port 22.
+[sshd]
+port = 2222
