@@ -25,6 +25,10 @@ data:
           "fallback": { "server": "dummy-page.default.svc.cluster.local", "server_port": 80 }
         }
       ],
-      "outbounds": [ { "type": "direct", "tag": "direct" } ],
+      "dns": {
+        "servers": [ { "type": "udp", "tag": "cluster-dns", "server": "{{ .Values.dnsServer }}" } ],
+        "final": "cluster-dns"
+      },
+      "outbounds": [ { "type": "direct", "tag": "direct", "domain_resolver": "cluster-dns" } ],
       "route": { "final": "direct" }
     }

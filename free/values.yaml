@@ -51,6 +51,11 @@ securityContext:
       - ALL
   readOnlyRootFilesystem: true
 
+# Cluster DNS (kube-dns) used by sing-box to resolve outbound/fallback names.
+# sing-box's built-in resolver sends *.local names to mDNS, which breaks the
+# cluster.local fallback target; an explicit upstream avoids that.
+dnsServer: 10.43.0.10
+
 # This is for setting up a service more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/
 service:
   # This sets the service type more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
