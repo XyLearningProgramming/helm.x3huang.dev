@@ -62,12 +62,13 @@ back to `Cluster` or traffic to the empty node is dropped.
 | The main site is down after a node restart | The router started before name resolution was ready, so the download failed | Same restart as above |
 
 Incident from 2026-11-30 to 2026-12-25: the main site answered 404 on every
-path. The router process had started at 11:41 UTC on 2026-11-30, during a node
-restart. The cluster's name service finished its own restart fourteen seconds
-later. On 2026-12-25 the plugin folder was present, the download worked from
-the router's node, and the same router and plugin versions served the route when
-run locally with the same setting. The router's start-up log lines had been
-rotated away, so the failed download at start is inferred from these facts.
+path. On 2026-12-25 the plugin folder was present and the download worked from
+the router's node. A restart of the router on that day restored the route with
+no other change, and the plugin blocked `/metrics` again. So the plugin had not
+been loaded when the router started on 2026-11-30. That start fell in a node
+restart, fourteen seconds before the cluster's name service finished its own
+restart. The router's start-up log lines had been rotated away, so the failed
+download at that start is inferred from the timing.
 
 Keep the log level at `INFO`. With `DEBUG` access logging, the router's log
 fills and rotates within a day, and its start-up lines are lost.
